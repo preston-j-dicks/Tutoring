@@ -203,79 +203,34 @@ a:hover{opacity:.8}
 
     <div class="acc-item">
       <button class="acc-head" onclick="toggle(this)">
-        <span><span class="icon">&#128202;</span>How to Use the Analysis App — 9 Tabs Explained</span>
+        <span><span class="icon">&#128202;</span>How to Use the Analysis App</span>
         <span class="acc-arrow">&#9654;</span>
       </button>
       <div class="acc-body">
-        <p>Work through the tabs left-to-right — they follow the logical order of a research analysis.</p>
-
-        <h4>Tab 1 — Home / Resources</h4>
-        <p>Welcome screen with links to this portal and the Google Drive. Start here to orient yourself.</p>
-
-        <h4>Tab 2 — Data</h4>
-        <p>Load data in one of two ways:</p>
+        <p>Open the numbered sections in order. Section ② answers your research question.</p>
+        <h4>① Data</h4>
         <ul>
-          <li><strong>Synthetic dataset</strong> — click <em>Load Synthetic Data</em> to use a pre-built N=300 dataset with realistic correlations. Good for testing and understanding how the app works before you add your real data.</li>
-          <li><strong>Upload your own file</strong> — drag-and-drop or browse for an Excel (<code>.xlsx</code>) or CSV file. <strong>The app detects columns automatically the moment you select the file</strong> — no extra button click needed.</li>
+          <li>Upload your Excel or CSV file. Codes (0/1, 1/2) and text labels both work, so you do not need to recode.</li>
+          <li>Check the ticked features, the target column, and <strong>which value means "stays committed"</strong>. Then click <em>Confirm column roles</em>.</li>
+          <li>To start with the binary variables only, untick ethnicity.</li>
         </ul>
-        <p>After the file loads, you'll see checkboxes and dropdowns pre-filled with your column names:</p>
+        <h4>② Statistical Tests</h4>
         <ul>
-          <li><strong>Feature columns</strong> — all input variables should be checked (gender, ideology, etc.). Uncheck any ID columns or free-text fields.</li>
-          <li><strong>Target column</strong> — select the column you're predicting from the dropdown (commitment / stay / leave). The app suggests the most likely column automatically.</li>
-          <li><strong>Categorical features</strong> — check which features use labels or category codes rather than continuous numbers.</li>
+          <li>Each variable is tested on its own, then all together in a logistic regression that holds the others constant.</li>
+          <li>Report the odds ratios with 95% confidence intervals and the likelihood-ratio p-value for each variable. The Holm-adjusted p corrects for testing several hypotheses.</li>
+          <li>Read any warnings in the notes box before citing results.</li>
         </ul>
-        <p>Click <strong>Confirm Column Labels</strong> when done. You'll see a confirmation message showing the count of features, the target column name, and how many are categorical.</p>
-        <div class="note"><strong>Important:</strong> Keep the app open in its tab while you work. If you navigate away and come back (or refresh the page), the session resets and you'll need to re-upload your file. This is normal — just re-upload and re-confirm the columns.</div>
-
-        <h4>Tab 3 — Preprocessing</h4>
-        <p>Control how raw data is cleaned before training:</p>
-        <ul>
-          <li><strong>Imputation</strong> — how to fill missing values: <em>median</em> (default, good for skewed data), <em>mean</em>, or <em>most frequent</em>.</li>
-          <li><strong>Scaling</strong> — normalizes numeric features: <em>standard</em> (z-score, default), <em>minmax</em> (0–1 range), <em>robust</em> (handles outliers), or <em>none</em>.</li>
-          <li><strong>Feature Selection</strong> — automatically removes low-information features: <em>none</em> (keep all), <em>variance</em> (drop near-constant), or <em>kbest</em> (keep top K by chi-squared).</li>
-          <li><strong>Class Balancing</strong> — if Stay/Leave counts are very unequal, use <em>class_weight</em> to compensate.</li>
-        </ul>
-        <div class="note">For most survey data, defaults (median / standard / none / none) work well. Change these only if you notice a model performing poorly or your class counts are very imbalanced.</div>
-
-        <h4>Tab 4 — Model Config &amp; Train</h4>
-        <p>Each model has its own accordion panel with hyperparameter sliders:</p>
-        <ul>
-          <li><strong>Logistic Regression</strong> — C controls regularization strength; lower = simpler model.</li>
-          <li><strong>Random Forest</strong> — n_estimators (number of trees), max_depth (complexity), min_samples_split.</li>
-          <li><strong>Gradient Boosting</strong> — n_estimators, max_depth, learning_rate (step size).</li>
-          <li><strong>SVM</strong> — C (margin penalty).</li>
-          <li><strong>MLP (neural net)</strong> — layer sizes, dropout, learning rate, max epochs.</li>
-        </ul>
-        <p><strong>Auto-Tune</strong> — select a model and click <em>Auto-Tune Selected Model</em> to run automated hyperparameter search (Bayesian optimization). It updates the sliders with the best found values.</p>
-        <p>Click <strong>Train All Models</strong> to train all five with your current settings. Training takes 20–60 seconds depending on dataset size.</p>
-
-        <h4>Tab 5 — Performance</h4>
-        <p>Side-by-side comparison of all trained models: Accuracy, F1-score, ROC-AUC, and a confusion matrix per model. F1 is the primary metric — it balances precision and recall, which matters when Stay/Leave counts differ.</p>
-
-        <h4>Tab 6 — Explainability</h4>
-        <p>Four sub-tabs for understanding <em>why</em> the models predict what they predict:</p>
-        <ul>
-          <li><strong>PFI</strong> — Permutation Feature Importance: shuffles each feature and measures how much model performance drops. Higher bar = more important. Works for all 5 models. Select a model and click Compute.</li>
-          <li><strong>SHAP</strong> — another model-agnostic importance measure. The bar height = average impact on prediction probability. Use this to corroborate PFI findings.</li>
-          <li><strong>LRP</strong> — Layerwise-Relevance Propagation (neural-net only): traces which inputs the MLP relied on, layer by layer. You can view the average across the test set or inspect a single data row.</li>
-          <li><strong>LogReg Coefficients</strong> — direct log-odds weights from Logistic Regression. Positive = pushes toward Stay; negative = pushes toward Leave. These are the most directly citable numbers for a paper.</li>
-        </ul>
-        <div class="note">For publication, report PFI + LogReg coefficients together. PFI is model-agnostic evidence; coefficients give directional effect sizes.</div>
-
-        <h4>Tab 7 — Equations &amp; Rationale</h4>
-        <p>All mathematical formulas used in the app — loss functions, PFI definition, LRP propagation rules — rendered with full citations. Use this section to write the Methods section of your paper.</p>
-
-        <h4>Tab 8 — Code Assistant</h4>
-        <p>Requires an Anthropic API key (see setup below). Lets you read any source file and ask Claude to modify it in natural language. For example: <em>"Change the MLP to have 3 hidden layers"</em> or <em>"Add a ROC curve to the performance plot."</em></p>
-
-        <h4>Tab 9 — Decision Log</h4>
-        <p>A timestamped record of every action the app took: what data was loaded, what encoding was used, what hyperparameters were set, what CV scores each model achieved. Click <strong>Export Log</strong> to download as a <code>.txt</code> file — paste it directly into your paper's supplementary materials as an audit trail.</p>
+        <h4>③–⑥ Machine learning (supplementary)</h4>
+        <p>These ask how well commitment can be <em>predicted</em>. Compare every model with the majority-class baseline, and interpret feature importance only for a model that beats it.</p>
+        <h4>⑦–⑧ Report and Decision Log</h4>
+        <p>Download an HTML report of your results and a timestamped record of the choices made.</p>
+        <div class="note">Refreshing the page clears your session. The app runs on a public server, so remove names and other identifying columns before uploading.</div>
       </div>
     </div>
 
     <div class="acc-item">
       <button class="acc-head" onclick="toggle(this)">
-        <span><span class="icon">&#128640;</span>Deploy Your Own Copy — HuggingFace Space + API Key Setup</span>
+        <span><span class="icon">&#128640;</span>Deploy Your Own Copy — HuggingFace Space</span>
         <span class="acc-arrow">&#9654;</span>
       </button>
       <div class="acc-body">
@@ -306,29 +261,11 @@ git remote add mine https://huggingface.co/spaces/YOUR_USERNAME/YOUR_SPACE_NAME
 git push mine main</div>
         <p>HuggingFace will automatically build and deploy. The build takes ~3 minutes.</p>
 
-        <h4>Step 5 — Add Your Anthropic API Key (for Code Assistant)</h4>
-        <ol>
-          <li>In your Space, go to <strong>Settings → Repository secrets</strong>.</li>
-          <li>Click <strong>New secret</strong>.</li>
-          <li>Name: <code>ANTHROPIC_API_KEY</code> &nbsp; Value: your key from <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></li>
-          <li>Save. The Space will restart with the key available — no code changes needed.</li>
-        </ol>
-        <div class="note">Never put your API key directly in a file. The HF Secrets system injects it as an environment variable securely.</div>
-
-        <h4>Step 6 — Get an Anthropic API Key (if you don't have one)</h4>
-        <ol>
-          <li>Go to <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> and create a free account.</li>
-          <li>Navigate to <strong>API Keys</strong> → <strong>Create Key</strong>.</li>
-          <li>Copy the key (it starts with <code>sk-ant-</code>). Store it safely — you can't view it again.</li>
-          <li>Free tier gives enough credits to use the Code Assistant for dozens of modifications.</li>
-        </ol>
-
-        <h4>Step 7 — Verify Your Deployment</h4>
+        <h4>Step 5 — Verify Your Deployment</h4>
         <ul>
           <li>Your app will be live at: <code>https://YOUR_USERNAME-YOUR_SPACE_NAME.hf.space</code></li>
           <li>Open it, load the synthetic data, train all models — confirm everything works.</li>
           <li>Upload your own Excel/CSV file and confirm columns are detected correctly.</li>
-          <li>Go to Tab 8 (Code Assistant) and test a small change to confirm the API key is working.</li>
         </ul>
 
         <h4>Keeping Your Copy Updated</h4>
@@ -361,18 +298,8 @@ git push mine main            # push them to your Space</div>
 
         <h4>Column Mapping Tips</h4>
         <ul>
-          <li>After upload, check every feature box that is an independent variable.</li>
-          <li>Un-check ID columns, timestamps, or free-text responses — these will confuse the models.</li>
-          <li>If your ideology scale is 1–5 or 1–10 instead of 1–7, it still works — the app treats it as numeric automatically.</li>
-          <li>Check the <span class="tag">categorical</span> box for any column that uses labels/names, even if stored as numbers (e.g., ethnicity coded as 1–5).</li>
-        </ul>
-
-        <h4>Exporting Results for Publication</h4>
-        <ul>
-          <li><strong>Figures</strong> — right-click any chart and save as PNG, or use the Plotly toolbar (camera icon) for high-resolution export.</li>
-          <li><strong>Decision Log</strong> — export from Tab 9 as <code>.txt</code> and include as supplementary material.</li>
-          <li><strong>Coefficients</strong> — the LogReg sub-tab in Explainability gives direction + magnitude per feature; these go directly into a table in your results section.</li>
-          <li><strong>PFI values</strong> — bar heights are mean F1 decrease. Report the top 3–5 features with their 95% confidence intervals (shown as error bars).</li>
+          <li>Tick as categorical any column holding labels or codes (e.g. ethnicity coded 1–5).</li>
+          <li>Untick ID columns, timestamps and free-text answers.</li>
         </ul>
       </div>
     </div>
