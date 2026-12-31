@@ -64,7 +64,7 @@ a:hover{opacity:.8}
 .card{background:rgba(13,31,60,.7);border:1px solid var(--border);border-radius:12px;overflow:hidden}
 
 /* App iframe */
-.app-frame{width:100%;height:680px;border:none;display:block;background:#111}
+.app-frame{width:100%;height:85vh;min-height:680px;border:none;display:block;background:#111}
 .app-fallback{padding:24px;text-align:center;display:none}
 
 /* Drive embed */
@@ -207,27 +207,25 @@ a:hover{opacity:.8}
         <span class="acc-arrow">&#9654;</span>
       </button>
       <div class="acc-body">
-        <p>Open the numbered sections in order. Section ② answers your research question.</p>
-        <h4>① Data</h4>
+        <p>Work through the tabs from left to right. The app is easiest to use full screen (<em>Launch Analysis App</em> above).</p>
+        <h4>1. Data</h4>
         <ul>
-          <li>Upload your Excel or CSV file. Codes (0/1, 1/2) and text labels both work, so you do not need to recode.</li>
-          <li>Check the ticked features, the target column, and <strong>which value means "stays committed"</strong>. Then click <em>Confirm column roles</em>.</li>
-          <li>To start with the binary variables only, untick ethnicity.</li>
+          <li>Upload your Excel or CSV file, or click <em>Try it with practice data</em> first.</li>
+          <li>Check the outcome column, <strong>which value means they stay committed</strong>, and the characteristics to test. To start with yes/no variables only, untick ethnicity.</li>
+          <li>If your answers are number codes, name them in the box (for example <code>Gender: 1=Male, 2=Female</code>), then click <em>Analyse my data</em>.</li>
         </ul>
-        <h4>② Statistical Tests</h4>
-        <ul>
-          <li>Each variable is tested on its own, then all together in a logistic regression that holds the others constant.</li>
-          <li>Report the odds ratios with 95% confidence intervals and the likelihood-ratio p-value for each variable. The Holm-adjusted p corrects for testing several hypotheses.</li>
-          <li>Read any warnings in the notes box before citing results.</li>
-        </ul>
-        <h4>③–⑥ Machine learning (supplementary)</h4>
-        <p>These ask how well commitment can be <em>predicted</em>. Compare every model with the majority-class baseline, and interpret feature importance only for a model that beats it.</p>
+        <h4>2. Results</h4>
+        <p>One card per characteristic says in plain words whether a link was found. The charts below show the adjusted odds ratios and the share committed in each group.</p>
+        <h4>3. Learn the math</h4>
+        <p>Ten short steps. Each shows the equation worked with your own numbers, a figure, what it means, and a sentence you can adapt for your paper.</p>
+        <h4>4. Paper</h4>
+        <p>A draft results paragraph, the tables, and a downloadable report with figures and equations.</p>
+        <h4>Ask Claude</h4>
+        <p>The <em>Ask Claude</em> button floats in the bottom corner on every tab. Enter the access code Dr. Preston sends you, then ask a question or click <em>Explain this page</em>. Your typed text, column names, labels, counts and results are sent to Anthropic; individual responses are not. Check its numbers against your tables.</p>
         <h4>Information known for only some respondents</h4>
-        <p>Add it as a new column in the same sheet and leave the cell blank where you do not know it (never 0). In ①, tick it as a feature and also under <em>known for only some respondents</em>. It is analysed separately, so nobody is dropped from your main results.</p>
-        <h4>⑦ AI Assistant (Claude)</h4>
-        <p>Enter the access code Dr. Preston sends you. Ask where extra information belongs, or click <em>Write and interpret the mathematics</em> after running ②. Your typed text, column names, labels, counts and results are sent to Anthropic; individual responses are not. Check its numbers against ②.</p>
-        <h4>⑧–⑨ Report and Decision Log</h4>
-        <p>Download an HTML report of your results and a timestamped record of the choices made.</p>
+        <p>Add it as a new column in the same sheet and leave the cell blank where you do not know it (never 0). Under <em>More options</em>, choose it in <em>Known for only some respondents</em>, and keep it ticked as a characteristic. It is analysed separately, so nobody is dropped from your main results.</p>
+        <h4>Advanced (optional)</h4>
+        <p>These ask how well commitment can be <em>predicted</em>. Compare every model with simple guessing before reading anything into it.</p>
         <div class="note">Refreshing the page clears your session. The app runs on a public server, so remove names and other identifying columns before uploading.</div>
       </div>
     </div>
